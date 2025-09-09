@@ -15,7 +15,7 @@ export default function Navbar() {
     { name: "المؤهلات", href: "#education" },
     { name: "الخبرات", href: "#experience" },
     { name: "الجوائز", href: "#awards" },
-    { name: "المشاريع", href: "#projects" },
+    { name: "المشاريع", href: "#initiatives" },
     { name: "تواصل", href: "#contact" },
   ];
 
