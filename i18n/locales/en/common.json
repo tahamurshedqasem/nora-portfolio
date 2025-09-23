@@ -1,0 +1,255 @@
+{
+  "navbar": {
+    "logo": "Nora Al-Suroor",
+    "home": "Home",
+    "about": "About",
+    "education": "Education",
+    "experience": "Experience",
+    "awards": "Awards",
+    "projects": "Projects",
+    "contact": "Contact",
+    "cv": "Download CV"
+  },
+
+  "about": {
+    "title": "About Me",
+    "intro": "I am Nora Al-Suroor, a teacher, learning resources specialist, and PhD researcher in educational policy. I work on developing education through innovation, technology, and artificial intelligence. I have received numerous national and international awards, and I strive to instill human values and enhance critical thinking and creativity skills in future generations.",
+    "qualifications": {
+      "title": "Academic Qualifications",
+      "desc": "Bachelor of Sharia and Fundamentals of Religion, Master's in Educational Technology, PhD researcher in Educational Policy."
+    },
+    "experience": {
+      "title": "Professional Experience",
+      "desc": "Teacher and learning resources specialist, international trainer, and judge in local and international educational awards."
+    },
+    "awards": {
+      "title": "Awards & Achievements",
+      "desc": "Ranked among the Top 50 Inspirational Teachers Worldwide 2023, international innovation awards, and Hamdan Award for Distinguished Academic Performance."
+    }
+  },
+  "hero": {
+    "greeting": "Hello, I am",
+    "name": "Nora Al-Suroor",
+    "roles": [
+      "Teacher / Learning Resources Specialist 📚",
+      "PhD Researcher in Educational Policy 🎓",
+      "International Trainer & Awards Judge 🌍"
+    ],
+    "projects": "My Work",
+    "contact": "Contact Me",
+    "cv": "Download CV"
+  },
+  "education": {
+    "title": "Academic Qualifications",
+    "timeline": [
+      {
+        "year": "Ongoing",
+        "title": "PhD in Educational Policy",
+        "desc": "PhD researcher focusing on educational policy development and innovation."
+      },
+      {
+        "year": "—",
+        "title": "Master of Arts in Educational Technology",
+        "desc": "Using technology in education to improve learning outcomes."
+      },
+      {
+        "year": "—",
+        "title": "Bachelor in Sharia and Fundamentals of Religion",
+        "desc": "Imam Muhammad ibn Saud Islamic University."
+      },
+      {
+        "year": "—",
+        "title": "Postgraduate Diploma in Education",
+        "desc": "Arab Open University."
+      },
+      {
+        "year": "—",
+        "title": "ICDL – International Computer Driving License",
+        "desc": "Mastering essential computer applications."
+      }
+    ]
+  },
+  "experience": {
+    "title": "Professional Experience",
+    "list": [
+      {
+        "role": "Teacher / Learning Resource Specialist",
+        "place": "Ministry of Education",
+        "period": "—",
+        "desc": "Managing and developing learning resource centers and integrating technology in education."
+      },
+      {
+        "role": "Member of Teachers' Advisory Council",
+        "place": "Ministry of Education",
+        "period": "—",
+        "desc": "Participating in shaping national educational initiatives and policies."
+      },
+      {
+        "role": "Certified International Trainer",
+        "place": "Local & International Training Centers",
+        "period": "—",
+        "desc": "Conducted over 150 training courses in education and human resources."
+      },
+      {
+        "role": "Educational Awards Judge",
+        "place": "Local & International Awards",
+        "period": "2019 - 2024",
+        "desc": "Judging excellence in educational projects locally and globally."
+      },
+      {
+        "role": "Director, Fifth Center for Adult Education",
+        "place": "Education Directorate",
+        "period": "—",
+        "desc": "Managing the center, organizing adult education programs, and supervising activities."
+      }
+    ]
+  },
+  "awards": {
+    "title": "Awards & Honors",
+    "list": [
+      {
+        "title": "Top 50 Inspirational Teachers Worldwide",
+        "year": "2023",
+        "place": "Varkey Global Teacher Prize – UNESCO, Paris"
+      },
+      {
+        "title": "Gold Medal for Cursor Project",
+        "year": "2024",
+        "place": "SGIE International Inventions Expo – Jeddah"
+      },
+      {
+        "title": "Two Medals (Local – European) for Smart Learning Card",
+        "year": "2023",
+        "place": "SGIE International Inventions Expo"
+      },
+      {
+        "title": "Inspiration Award for the Arab World",
+        "year": "2023",
+        "place": "United Arab Emirates"
+      },
+      {
+        "title": "Hamdan Bin Rashid Al Maktoum Award for Distinguished Academic Performance",
+        "year": "2018",
+        "place": "United Arab Emirates"
+      }
+    ]
+  },
+  "research": {
+    "title": "Research & Publications",
+    "booksTitle": "Books & Publications",
+    "researchTitle": "Scientific Research",
+    "books": [
+      { "title": "Total Quality Management in Education", "year": "—" },
+      { "title": "The Soul between Poetry and Belief", "year": "—" },
+      { "title": "Technology and its Role in Education", "year": "—" },
+      { "title": "Our Life with Forgiveness", "year": "—" },
+      { "title": "Teacher of Humanity", "year": "—" },
+      { "title": "A Mark on My Arm", "year": "—" },
+      { "title": "Story – Good Treatment of Servants", "year": "—" },
+      { "title": "Story – Disability as a Ladder to Success", "year": "—" }
+    ],
+    "research": [
+      {
+        "title": "Evaluating Digital Competencies of Adult Education Teachers in Light of the European Framework (DigCompEdu)",
+        "year": "2023"
+      },
+      {
+        "title": "Using AI to Enhance Education in Saudi Arabia and Improve Student Performance in TIMSS",
+        "year": "2023"
+      },
+      {
+        "title": "Proposed Framework for Developing Distance Learning Programs in Border Schools in Saudi Arabia",
+        "year": "2022"
+      },
+      {
+        "title": "Evaluating Teacher Digital Performance Quality According to ISTE Standards",
+        "year": "—"
+      },
+      {
+        "title": "Teachers' Attitudes Towards Using Expert Systems in Self-Learning",
+        "year": "—"
+      }
+    ]
+  },
+  "initiatives": {
+    "title": "Initiatives & Development Projects",
+    "list": [
+      {
+        "title": "Summit Initiative (Developing National Identity and Shared Human Values)"
+      },
+      {
+        "title": "Learning Schools Initiative: Enhancing Training and Innovation Skills"
+      },
+      { "title": "Here Students of the World (Tolerance Unites Us)" },
+      {
+        "title": "Southern Border Initiative (Despite Crises, Education Continues)"
+      },
+      { "title": "Mobile Resources Cart Initiative" },
+      { "title": "International Exchange of Educational Expertise and Skills" },
+      { "title": "Professional Development Project (Elevate My Profession)" },
+      { "title": "Four Questions Project (My Faith is My Certainty)" },
+      { "title": "Improving Recitation through Voice Awareness Project" }
+    ]
+  },
+  "conferences": {
+    "title": "Conferences & Workshops",
+    "list": [
+      {
+        "year": "2024",
+        "title": "Paper on Innovation (S.C.E)",
+        "place": "Saudi Exhibition for Inventions – Jeddah",
+        "type": "Paper Presentation"
+      },
+      {
+        "year": "2023",
+        "title": "Continuing Education Forum",
+        "place": "Jeddah Education Department",
+        "type": "Training Workshop"
+      },
+      {
+        "year": "2023",
+        "title": "2nd International Conference: Teacher & Quality Education",
+        "place": "King Khalid University – Asir",
+        "type": "Scientific Research"
+      },
+      {
+        "year": "2022",
+        "title": "Blended Learning Forum (Finnish Smartboard)",
+        "place": "Asir Education Department",
+        "type": "Workshop"
+      },
+      {
+        "year": "2021",
+        "title": "Gulf Educational Forum (Virtual Education as a New Start)",
+        "place": "Kuwait",
+        "type": "Paper Presentation"
+      }
+    ]
+  },
+  "volunteering": {
+    "title": "Volunteering Work",
+    "list": [
+      {
+        "title": "Conducted field training programs for students and teachers according to ISTE standards"
+      },
+      {
+        "title": "Volunteering with UNESCO: participated in women's empowerment campaigns and sustainable development programs"
+      },
+      {
+        "title": "Volunteering with UNICEF: charitable programs for children under UNICEF Kid Power"
+      },
+      {
+        "title": "Delivered workshops and awareness sessions within local and regional organizations (e.g., Debono Center, Shamaa Amal Association, Cancer Care Association)"
+      },
+      {
+        "title": "Completed nearly 5000 volunteering hours registered on the National Volunteering Platform"
+      }
+    ]
+  },
+  "contact": {
+    "title": "Get in Touch",
+    "email": "Email",
+    "linkedin": "LinkedIn",
+    "blog": "Blog"
+  }
+}

@@ -2,35 +2,29 @@
 import { motion } from "framer-motion";
 import Slider from "react-slick";
 import { FiAward } from "react-icons/fi";
+import { useTranslation } from "react-i18next";
+import { useEffect, useState } from "react";
+import "../../i18n/i18n";
 
 export default function Awards() {
-  const awards = [
-    {
-      title: "أفضل 50 معلم ملهم حول العالم",
-      year: "2023",
-      place: "جائزة فاركي العالمية – تكريم اليونسكو، باريس",
-    },
-    {
-      title: "الميدالية الذهبية عن مشروع Cursor",
-      year: "2024",
-      place: "المعرض الدولي للاختراعات SGIE – جدة",
-    },
-    {
-      title: "ميداليتان (محلية – أوروبية) عن البطاقة التعليمية الذكية",
-      year: "2023",
-      place: "المعرض الدولي للاختراعات SGIE",
-    },
-    {
-      title: "جائزة ملهمون على مستوى العرب",
-      year: "2023",
-      place: "الإمارات العربية المتحدة",
-    },
-    {
-      title: "جائزة حمدان بن راشد آل مكتوم للأداء التعليمي المتميز",
-      year: "1439هـ",
-      place: "الإمارات",
-    },
-  ];
+  const { t, i18n } = useTranslation();
+  const [langLoaded, setLangLoaded] = useState(false);
+
+  // Load lang from localStorage
+  useEffect(() => {
+    const savedLang = localStorage.getItem("lang") || "ar";
+    i18n.changeLanguage(savedLang);
+    document.documentElement.dir = savedLang === "ar" ? "rtl" : "ltr";
+    setLangLoaded(true);
+  }, [i18n]);
+
+  if (!langLoaded) return null;
+
+  // Alignment
+  const alignment = i18n.language === "ar" ? "text-right" : "text-left";
+
+  // Awards list from translations
+  const awards = t("awards.list", { returnObjects: true });
 
   const settings = {
     dots: true,
@@ -51,20 +45,20 @@ export default function Awards() {
       id="awards"
       className="relative py-20 bg-white text-gray-900 px-6 md:px-16"
     >
-      <div className="max-w-6xl mx-auto text-center">
-        {/* العنوان */}
+      <div className={`max-w-6xl mx-auto ${alignment}`}>
+        {/* Section Title */}
         <motion.h2
           initial={{ opacity: 0, y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="text-3xl md:text-4xl font-extrabold mb-4 text-indigo-700"
+          className="text-3xl md:text-4xl font-extrabold mb-4 text-indigo-700 text-center md:text-start"
         >
-          الجوائز والأوسمة
+          {t("awards.title")}
         </motion.h2>
 
-        {/* خط تحت العنوان */}
-        <div className="w-24 h-1 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 rounded-full mb-12 mx-auto"></div>
+        {/* Divider */}
+        <div className="w-24 h-1 bg-gradient-to-r from-indigo-200 via-purple-200 to-pink-200 rounded-full mb-12 mx-auto md:mx-0"></div>
 
         {/* Carousel */}
         <Slider {...settings}>
@@ -77,9 +71,9 @@ export default function Awards() {
               viewport={{ once: true }}
               className="px-4"
             >
-              <div className="bg-gray-50 rounded-xl shadow-lg p-6 h-full flex flex-col justify-between hover:shadow-2xl transition">
+              <div className="bg-gray-50 rounded-xl shadow-md p-6 h-full flex flex-col justify-between hover:shadow-lg transition">
                 <div className="flex justify-center mb-4">
-                  <span className="flex items-center justify-center w-14 h-14 bg-yellow-400 text-white rounded-full shadow-md">
+                  <span className="flex items-center justify-center w-14 h-14 bg-yellow-200 text-yellow-700 rounded-full shadow-sm">
                     <FiAward size={28} />
                   </span>
                 </div>

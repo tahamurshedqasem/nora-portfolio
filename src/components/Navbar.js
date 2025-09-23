@@ -1,23 +1,35 @@
 "use client";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
-import { FiMenu, FiX, FiArrowUp } from "react-icons/fi";
+import { FiMenu, FiX, FiArrowUp, FiGlobe } from "react-icons/fi";
 import Link from "next/link";
+import { useTranslation } from "react-i18next";
+import "../../i18n/i18n";
 
 export default function Navbar() {
+  const { t, i18n } = useTranslation();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [showTopBtn, setShowTopBtn] = useState(false);
+  const [currentLang, setCurrentLang] = useState("ar");
 
   const navLinks = [
-    { name: "الرئيسية", href: "#home" },
-    { name: "من أنا", href: "#about" },
-    { name: "المؤهلات", href: "#education" },
-    { name: "الخبرات", href: "#experience" },
-    { name: "الجوائز", href: "#awards" },
-    { name: "المشاريع", href: "#initiatives" },
-    { name: "تواصل", href: "#contact" },
+    { name: t("navbar.home"), href: "#home" },
+    { name: t("navbar.about"), href: "#about" },
+    { name: t("navbar.education"), href: "#education" },
+    { name: t("navbar.experience"), href: "#experience" },
+    { name: t("navbar.awards"), href: "#awards" },
+    { name: t("navbar.projects"), href: "#initiatives" },
+    { name: t("navbar.contact"), href: "#contact" },
   ];
+
+  // Load saved language
+  useEffect(() => {
+    const savedLang = localStorage.getItem("lang") || "ar";
+    i18n.changeLanguage(savedLang);
+    document.documentElement.dir = savedLang === "ar" ? "rtl" : "ltr";
+    setCurrentLang(savedLang);
+  }, []);
 
   // Detect scroll
   useEffect(() => {
@@ -37,7 +49,7 @@ export default function Navbar() {
     restDelta: 0.001,
   });
 
-  // Link animation variants
+  // Link animation
   const linkVariants = {
     hidden: { opacity: 0, y: -20 },
     visible: (i) => ({
@@ -45,6 +57,15 @@ export default function Navbar() {
       y: 0,
       transition: { delay: i * 0.15, duration: 0.5 },
     }),
+  };
+
+  // Change language
+  const changeLanguage = () => {
+    const newLang = currentLang === "ar" ? "en" : "ar";
+    i18n.changeLanguage(newLang);
+    document.documentElement.dir = newLang === "ar" ? "rtl" : "ltr";
+    localStorage.setItem("lang", newLang);
+    setCurrentLang(newLang);
   };
 
   return (
@@ -55,7 +76,7 @@ export default function Navbar() {
         transition={{ duration: 0.8, ease: "easeOut" }}
         className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
           scrolled
-            ? "bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 shadow-lg animate-gradient-x"
+            ? "bg-gradient-to-r from-indigo-200 via-purple-200 to-pink-200 shadow-md"
             : "bg-transparent"
         }`}
       >
@@ -63,14 +84,14 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
           {/* Logo */}
           <motion.h1
-            whileHover={{ rotate: -5, scale: 1.1 }}
-            className="text-2xl font-extrabold text-white tracking-wide cursor-pointer"
+            whileHover={{ rotate: -3, scale: 1.05 }}
+            className="text-2xl font-extrabold text-gray-800 tracking-wide cursor-pointer"
           >
-            نورة آل سرور
+            {t("navbar.logo")}
           </motion.h1>
 
           {/* Desktop Menu */}
-          <div className="hidden md:flex items-center space-x-8 text-white font-semibold relative">
+          <div className="hidden md:flex items-center space-x-8 text-gray-800 font-semibold relative">
             {navLinks.map((link, i) => (
               <motion.div
                 key={i}
@@ -81,23 +102,33 @@ export default function Navbar() {
                 className="group relative"
               >
                 <Link href={link.href}>{link.name}</Link>
-                {/* Magic underline */}
-                <span className="absolute left-0 -bottom-1 w-0 h-[3px] bg-yellow-400 rounded-full transition-all duration-300 group-hover:w-full"></span>
+                <span className="absolute left-0 -bottom-1 w-0 h-[3px] bg-indigo-400 rounded-full transition-all duration-300 group-hover:w-full"></span>
               </motion.div>
             ))}
 
             {/* Download CV button */}
             <a
-              href="/cv-nora.pdf" // put your CV inside /public
+              href="/cv-nora.pdf"
               download
-              className="px-4 py-2 bg-yellow-400 text-black rounded-lg font-semibold hover:bg-yellow-300 transition ml-4"
+              className="px-4 py-2 bg-indigo-300 text-gray-900 rounded-lg font-semibold hover:bg-indigo-200 transition ml-4"
             >
-              تحميل السيرة
+              {t("navbar.cv")}
             </a>
+
+            {/* Language Switcher Icon */}
+            <button
+              onClick={changeLanguage}
+              className="ml-4 p-2 rounded-full bg-gray-200 hover:bg-gray-300 transition"
+              title={
+                currentLang === "ar" ? "Switch to English" : "التبديل للعربية"
+              }
+            >
+              <FiGlobe size={20} className="text-gray-800" />
+            </button>
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="md:hidden text-white text-3xl">
+          <div className="md:hidden text-gray-800 text-3xl">
             {open ? (
               <FiX onClick={() => setOpen(false)} />
             ) : (
@@ -114,7 +145,7 @@ export default function Navbar() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: -20 }}
               transition={{ duration: 0.4 }}
-              className="md:hidden bg-gradient-to-b from-purple-700 to-pink-700 text-white px-6 py-6 space-y-6"
+              className="md:hidden bg-gradient-to-b from-purple-100 to-pink-100 text-gray-800 px-6 py-6 space-y-6"
             >
               {navLinks.map((link, i) => (
                 <motion.div
@@ -135,10 +166,25 @@ export default function Navbar() {
               <a
                 href="/cv-nora.pdf"
                 download
-                className="block text-center px-4 py-2 bg-yellow-400 text-black rounded-lg font-semibold hover:bg-yellow-300 transition"
+                className="block text-center px-4 py-2 bg-indigo-300 text-gray-900 rounded-lg font-semibold hover:bg-indigo-200 transition"
               >
-                تحميل السيرة
+                {t("navbar.cv")}
               </a>
+
+              {/* Language Switcher Icon Mobile */}
+              <div className="flex justify-center">
+                <button
+                  onClick={changeLanguage}
+                  className="p-2 rounded-full bg-gray-200 hover:bg-gray-300 transition"
+                  title={
+                    currentLang === "ar"
+                      ? "Switch to English"
+                      : "التبديل للعربية"
+                  }
+                >
+                  <FiGlobe size={22} className="text-gray-800" />
+                </button>
+              </div>
             </motion.div>
           )}
         </AnimatePresence>
@@ -146,7 +192,7 @@ export default function Navbar() {
         {/* Scroll Progress Bar */}
         <motion.div
           style={{ scaleX }}
-          className="h-[4px] bg-yellow-400 origin-left"
+          className="h-[4px] bg-indigo-300 origin-left"
         />
       </motion.nav>
 
@@ -159,7 +205,7 @@ export default function Navbar() {
             exit={{ opacity: 0, y: 40 }}
             transition={{ duration: 0.4 }}
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="fixed bottom-6 right-6 p-3 rounded-full bg-yellow-400 text-black shadow-lg hover:bg-yellow-300 transition-colors z-50"
+            className="fixed bottom-6 right-6 p-3 rounded-full bg-indigo-300 text-gray-900 shadow-md hover:bg-indigo-200 transition-colors z-50"
           >
             <FiArrowUp size={22} />
           </motion.button>

@@ -3,10 +3,20 @@ import { motion } from "framer-motion";
 import { Typewriter } from "react-simple-typewriter";
 import { FiArrowDownCircle } from "react-icons/fi";
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
+import "../../i18n/i18n";
 
 export default function Hero() {
+  const { t, i18n } = useTranslation();
   const [rotate, setRotate] = useState({ x: 0, y: 0 });
+
+  // Load language from localStorage
+  useEffect(() => {
+    const savedLang = localStorage.getItem("lang") || "ar";
+    i18n.changeLanguage(savedLang);
+    document.documentElement.dir = savedLang === "ar" ? "rtl" : "ltr";
+  }, [i18n]);
 
   const handleMouseMove = (e) => {
     const { offsetWidth, offsetHeight } = e.currentTarget;
@@ -21,45 +31,42 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex flex-col md:flex-row items-center justify-center bg-gradient-to-br from-indigo-600 via-purple-700 to-pink-600 text-white overflow-hidden px-6 md:px-16 pt-24 md:pt-32"
+      className="relative min-h-screen flex flex-col md:flex-row items-center justify-center bg-gradient-to-br from-indigo-100 via-purple-100 to-pink-100 text-gray-900 overflow-hidden px-6 md:px-16 pt-24 md:pt-32"
     >
-      {/* خلفية دوائر متوهجة */}
+      {/* Soft glowing circles */}
       <motion.div
         initial={{ scale: 0 }}
-        animate={{ scale: [1, 1.2, 1] }}
+        animate={{ scale: [1, 1.1, 1] }}
         transition={{ duration: 10, repeat: Infinity }}
-        className="absolute top-20 left-20 w-72 h-72 bg-purple-500/30 rounded-full blur-3xl"
+        className="absolute top-20 left-20 w-72 h-72 bg-purple-200/40 rounded-full blur-3xl"
       />
       <motion.div
         initial={{ scale: 0 }}
-        animate={{ scale: [1, 1.3, 1] }}
+        animate={{ scale: [1, 1.15, 1] }}
         transition={{ duration: 12, repeat: Infinity }}
-        className="absolute bottom-32 right-24 w-96 h-96 bg-pink-500/30 rounded-full blur-3xl"
+        className="absolute bottom-32 right-24 w-96 h-96 bg-pink-200/40 rounded-full blur-3xl"
       />
 
-      {/* النصوص */}
+      {/* Texts */}
       <div className="flex-1 z-10 text-center md:text-right">
         <motion.h1
           initial={{ opacity: 0, y: -50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1 }}
-          className="text-3xl sm:text-5xl md:text-6xl font-extrabold mb-6 leading-tight"
+          className="text-3xl sm:text-5xl md:text-6xl font-extrabold mb-6 leading-tight text-gray-800"
         >
-          مرحباً، أنا <span className="text-yellow-400">نورة آل سرور</span>
+          {t("hero.greeting")}{" "}
+          <span className="text-indigo-500">{t("hero.name")}</span>
         </motion.h1>
 
         <motion.h2
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5, duration: 1 }}
-          className="text-lg sm:text-xl md:text-2xl font-medium mb-6"
+          className="text-lg sm:text-xl md:text-2xl font-medium mb-6 text-gray-700"
         >
           <Typewriter
-            words={[
-              "معلمة / أخصائية مراكز مصادر تعلم 📚",
-              "باحثة دكتوراه في السياسات التربوية 🎓",
-              "مدربة دولية ومحكمة جوائز 🌍",
-            ]}
+            words={t("hero.roles", { returnObjects: true })}
             loop
             cursor
             cursorStyle="|"
@@ -69,7 +76,7 @@ export default function Hero() {
           />
         </motion.h2>
 
-        {/* أزرار CTA */}
+        {/* CTA Buttons */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -78,19 +85,19 @@ export default function Hero() {
         >
           <a
             href="#projects"
-            className="px-6 py-3 bg-yellow-400 text-black font-semibold rounded-lg shadow-lg hover:bg-yellow-300 transition"
+            className="px-6 py-3 bg-indigo-200 text-gray-900 font-semibold rounded-lg shadow-md hover:bg-indigo-100 transition"
           >
-            أعمالي
+            {t("hero.projects")}
           </a>
           <a
             href="#contact"
-            className="px-6 py-3 border border-white font-semibold rounded-lg hover:bg-white hover:text-purple-700 transition"
+            className="px-6 py-3 border border-indigo-300 font-semibold rounded-lg text-gray-800 hover:bg-white hover:text-indigo-600 transition"
           >
-            تواصل معي
+            {t("hero.contact")}
           </a>
         </motion.div>
 
-        {/* زر تحميل السيرة */}
+        {/* CV Button */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -100,14 +107,14 @@ export default function Hero() {
           <a
             href="/cv-nora.pdf"
             download
-            className="relative inline-block px-8 py-3 font-semibold rounded-lg overflow-hidden neon-btn"
+            className="px-8 py-3 font-semibold rounded-lg bg-purple-200 text-gray-900 hover:bg-purple-100 transition shadow-md"
           >
-            تحميل السيرة
+            {t("hero.cv")}
           </a>
         </motion.div>
       </div>
 
-      {/* الصورة الشخصية مع تأثير الماوس */}
+      {/* Profile Image with 3D tilt */}
       <motion.div
         onMouseMove={handleMouseMove}
         onMouseLeave={resetRotate}
@@ -121,12 +128,12 @@ export default function Hero() {
       >
         <motion.div
           whileHover={{ scale: 1.05 }}
-          className="relative w-40 h-40 sm:w-56 sm:h-56 md:w-72 md:h-72 lg:w-80 lg:h-80 rounded-full p-[5px] neon-ring"
+          className="relative w-40 h-40 sm:w-56 sm:h-56 md:w-72 md:h-72 lg:w-80 lg:h-80 rounded-full p-[5px] bg-gradient-to-r from-indigo-200 to-pink-200 shadow-md"
         >
           <div className="relative w-full h-full rounded-full overflow-hidden">
             <Image
-              src="/profile.png" // ضع صورتك هنا في public
-              alt="نورة آل سرور"
+              src="/profile.png"
+              alt={t("hero.name")}
               fill
               className="object-cover"
             />
@@ -134,13 +141,13 @@ export default function Hero() {
         </motion.div>
       </motion.div>
 
-      {/* أيقونة Scroll Down */}
+      {/* Scroll Down Icon */}
       <motion.div
         animate={{ y: [0, 10, 0] }}
         transition={{ repeat: Infinity, duration: 2 }}
         className="absolute bottom-6 md:bottom-10 cursor-pointer"
       >
-        <FiArrowDownCircle size={40} className="text-yellow-400" />
+        <FiArrowDownCircle size={40} className="text-indigo-400" />
       </motion.div>
     </section>
   );
